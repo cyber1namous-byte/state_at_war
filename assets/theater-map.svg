@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">Abstract theater map</title><desc id="d">Original stylized topographic map placeholder for STATE AT WAR.</desc>
+<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#9bb0a2" stroke-opacity=".13" stroke-width="1"/></pattern><linearGradient id="land" x2="0" y2="1"><stop stop-color="#40594c"/><stop offset="1" stop-color="#243a35"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<rect width="1200" height="760" fill="#142a2d"/><path d="M0 0H1200V760H0Z" fill="url(#land)"/>
+<path d="M0 110L140 80 230 130 310 90 420 160 520 125 620 190 730 150 840 210 950 160 1060 215 1200 175V0H0Z" fill="#58705a" opacity=".55"/>
+<path d="M0 580L120 520 230 570 350 500 470 560 590 490 700 555 830 500 960 560 1080 500 1200 550V760H0Z" fill="#1c3430" opacity=".8"/>
+<g fill="none" stroke="#b5c49b" stroke-opacity=".35" stroke-width="3"><path d="M-30 300C150 210 220 360 390 290S650 230 810 330 1050 390 1240 270"/><path d="M-20 340C150 250 240 400 410 330S670 270 830 370 1070 430 1230 310"/><path d="M-20 390C150 300 250 450 430 380S690 320 850 420 1090 480 1230 360"/><path d="M80 0C160 150 100 250 210 390S250 610 180 780"/><path d="M900 -20C820 130 930 260 850 400S870 620 980 780"/></g>
+<path d="M0 470C180 430 250 520 390 470S640 410 780 475 1030 530 1200 460" fill="none" stroke="#79a9ad" stroke-width="34" opacity=".7"/><path d="M0 470C180 430 250 520 390 470S640 410 780 475 1030 530 1200 460" fill="none" stroke="#b0d2c8" stroke-width="2" stroke-dasharray="8 12" opacity=".5"/>
+<rect width="1200" height="760" fill="url(#grid)"/>
+<g fill="#e2c47b" opacity=".75"><circle cx="300" cy="260" r="5"/><circle cx="780" cy="300" r="5"/><circle cx="970" cy="590" r="5"/></g>
+<g fill="#e6ece1" font-family="monospace" font-size="15" letter-spacing="3" opacity=".7"><text x="60" y="60">NORTH SECTOR</text><text x="900" y="700">SOUTHERN APPROACH</text><text x="520" y="230">THEATER ZONE</text></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Meridian Compact emblem">
+  <circle cx="32" cy="32" r="27" fill="#16232e" stroke="#6fa0d8" stroke-width="3"/>
+  <path d="M32,5 L32,59 M5,32 L59,32" stroke="#6fa0d8" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="10" fill="#6fa0d8"/>
+  <circle cx="32" cy="32" r="4" fill="#16232e"/>
+</svg>

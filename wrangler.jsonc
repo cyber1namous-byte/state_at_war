@@ -1,0 +1,9 @@
+{
+  // Static-only Worker: serves this folder as-is. No Worker code, no bindings, no database.
+  // Files listed in .assetsignore are not uploaded.
+  "name": "state-at-war",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

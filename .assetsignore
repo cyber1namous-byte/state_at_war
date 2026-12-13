@@ -1,0 +1,11 @@
+# Not needed to play the game; keep them out of the hosted site.
+documentation/
+tests/
+roadmap.md
+instructions.md
+project-rules.md
+README.md
+DEPLOY.md
+wrangler.jsonc
+.assetsignore
+*.zip

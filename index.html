@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="STATE AT WAR: a browser-based, single-player real-time strategy game. Build a base, train units and defeat AI-led factions.">
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
+  <title>STATE AT WAR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#viewport">Skip to the map</a>
+  <noscript><p class="noscript">STATE AT WAR needs JavaScript. It runs entirely in your browser and needs no network connection.</p></noscript>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">SAW</span><div><strong>STATE AT WAR</strong><small>STRATEGIC COMMAND INTERFACE</small></div></div>
+      <div class="top-status"><span class="status-dot"></span> LOCAL BUILD <span class="separator">|</span> SINGLE-PLAYER MATCH</div>
+    </header>
+    <main class="layout">
+      <aside class="side-panel">
+        <div class="panel-heading"><span>COMMAND</span><span class="tiny-tag">PLAYER</span></div>
+        <div class="faction-card">
+          <div class="faction-emblem"><img id="player-emblem" src="assets/brand-mark.svg" alt="" width="42" height="42"></div>
+          <div><strong id="player-faction">NO MATCH</strong><small id="player-doctrine">Start a match to choose a faction.</small></div>
+        </div>
+        <div class="section-label">STRATEGIC OVERVIEW</div>
+        <div class="metric"><span>Credits</span><b id="m-credits">—</b></div>
+        <div class="metric"><span>Storage cap</span><b id="m-cap">—</b></div>
+        <div class="metric"><span>Income / sec</span><b id="m-income">—</b></div>
+        <div class="metric"><span>Units</span><b id="m-units">0</b></div>
+        <div class="metric"><span>Power</span><b>NOT APPROVED</b></div>
+        <div class="metric"><span>Supply</span><b>NOT APPROVED</b></div>
+        <div class="section-label">CONSTRUCTION</div>
+        <div id="build-menu" class="build-menu"></div>
+        <div id="build-msg" class="build-msg" role="status" aria-live="polite">Choose a building, then click a tile to place it.</div>
+        <div class="section-label">PRODUCTION QUEUE</div>
+        <div id="queue-list" class="empty-state">Select a completed Infantry Barracks or Vehicle Factory to train units.</div>
+        <div class="section-label">ARMY</div>
+        <button id="btn-select-all" class="wide-btn" type="button">SELECT ALL UNITS (Q)</button>
+      </aside>
+      <section class="battlefield">
+        <div class="map-toolbar"><span>THEATER MAP</span><span class="toolbar-actions"><button id="btn-pause" class="tool-btn" type="button" aria-pressed="false">PAUSE (P)</button><button id="btn-new" class="tool-btn" type="button">NEW MATCH</button></span><span class="map-coords" id="coords">GRID -- : --</span></div>
+        <div class="map-frame">
+          <canvas id="viewport" tabindex="0" aria-label="Theater map. Drag or use WASD or arrow keys to move. Click to select a tile or unit. With units selected, click or right-click to order them. Shift-drag box-selects. Escape clears."></canvas>
+          <div class="map-overlay" id="map-message" role="status">Loading map…</div>
+        </div>
+        <div class="bottom-strip"><span id="match-line">MATCH: NOT STARTED</span><span>AI COMMAND: ACTIVE</span><span>NETWORK: NOT REQUIRED</span></div>
+      </section>
+      <aside class="right-panel">
+        <div class="panel-heading"><span>INTELLIGENCE</span><span class="tiny-tag">SYSTEM</span></div>
+        <div class="intel-icon"><img src="assets/radar.svg" alt=""></div>
+        <h2>Selected tile</h2>
+        <div class="status-row"><span>Grid</span><b id="sel-tile">-- : --</b></div>
+        <div class="status-row"><span>Ground</span><b id="sel-ground">None</b></div>
+        <div class="status-row"><span>Feature</span><b id="sel-feature">None</b></div>
+        <div id="sel-building" class="sel-building" hidden>
+          <div class="status-row"><span>Building</span><b id="sb-name">—</b></div>
+          <div class="status-row"><span>Status</span><b id="sb-state">—</b></div>
+          <div class="status-row"><span>Health</span><b id="sb-hp">—</b></div>
+          <div class="actions"><button id="btn-repair" type="button">REPAIR</button></div>
+          <div id="train-buttons" class="actions" hidden></div>
+        </div>
+        <div id="sel-units" class="sel-building" hidden>
+          <div class="section-label">SELECTED UNITS</div>
+          <div class="status-row"><span>Count</span><b id="su-count">0</b></div>
+          <div class="status-row"><span>Types</span><b id="su-types">—</b></div>
+          <div class="status-row"><span>Health</span><b id="su-hp">—</b></div>
+          <div class="actions"><button id="btn-stop" type="button">STOP (X)</button></div>
+        </div>
+        <div id="unit-msg" class="build-msg" role="status" aria-live="polite">Select units, then click or right-click the map to move them, or an enemy to attack.</div>
+        <p>Drag or use WASD / arrow keys to move the camera. Click or tap a tile or unit to select it; Shift-drag box-selects, Shift-click adds or removes. With units selected, click or right-click ground to move, an enemy to attack. Q selects all units, X stops. Escape cancels placement, then clears units, then clears the tile.</p>
+        <div class="section-label">MATCH</div>
+        <div class="status-row"><span>Time</span><b id="match-time">00:00</b></div>
+        <div class="status-row"><span>Difficulty</span><b id="match-difficulty">—</b></div>
+        <div class="status-row"><span>Objective</span><b>Eliminate every opponent</b></div>
+        <div class="section-label">OPPONENTS</div>
+        <div id="opponents-list"></div>
+        <div class="section-label">BATTLE LOG</div>
+        <div id="battle-log" class="empty-state">No losses yet.</div>
+        <div class="section-label">DEVELOPMENT STATUS</div>
+        <div class="status-row"><span>Project shell</span><b class="complete">READY</b></div>
+        <div class="status-row"><span>Economy and construction</span><b class="complete">ACTIVE</b></div>
+        <div class="status-row"><span>Military production and combat</span><b class="complete">ACTIVE</b></div>
+        <div class="status-row"><span>AI opponents</span><b class="complete">ACTIVE</b></div>
+        <div class="status-row"><span>Factions and match flow</span><b class="complete">ACTIVE</b></div>
+        <div class="status-row"><span>Integration and refinement</span><b class="complete">ACTIVE</b></div>
+        <div class="status-row"><span>Save system</span><b>OUT OF SCOPE</b></div>
+      </aside>
+    </main>
+    <footer><span>STATE AT WAR · PHASE 5 BUILD</span><span>LOCAL-FIRST · SINGLE-PLAYER · AI OPPONENTS</span></footer>
+  </div>
+  <div id="match-msg" class="sr-only" role="status" aria-live="polite"></div>
+
+  <div id="setup" class="overlay" role="dialog" aria-modal="true" aria-labelledby="setup-title" hidden>
+    <form class="dialog" id="setup-form">
+      <h2 id="setup-title">NEW MATCH</h2>
+      <fieldset>
+        <legend>Your faction</legend>
+        <div id="faction-options" class="faction-options"></div>
+      </fieldset>
+      <div class="field"><label for="opponents">Opponents</label>
+        <select id="opponents"><option value="1">1 opponent</option><option value="2">2 opponents</option><option value="3">3 opponents</option></select></div>
+      <div class="field"><label for="difficulty">AI difficulty</label>
+        <select id="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></div>
+      <p class="hint">Every faction, human or AI, follows the same rules; a faction only changes the multipliers listed above. Destroy every building of every opponent to win. If all your buildings fall, you lose. All opponents fight each other as well as you.</p>
+      <button type="submit" id="btn-start" class="primary">START MATCH</button>
+    </form>
+  </div>
+  <div id="result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+    <div class="dialog">
+      <h2 id="result-title">—</h2>
+      <p id="result-sub" class="hint"></p>
+      <div class="table-wrap"><table id="result-table"><thead><tr><th scope="col">Faction</th><th scope="col">Outcome</th><th scope="col">Units lost</th><th scope="col">Bldgs lost</th><th scope="col">Units killed</th><th scope="col">Bldgs killed</th><th scope="col">Spent (cr)</th></tr></thead><tbody></tbody></table></div>
+      <div class="dialog-actions"><button type="button" id="btn-again" class="primary">NEW MATCH</button><button type="button" id="btn-review">VIEW MAP</button></div>
+    </div>
+  </div>
+  <script src="src/map.js"></script>
+  <script src="src/rules.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/combat.js"></script>
+  <script src="src/ai.js"></script>
+  <script src="src/match.js"></script>
+  <script src="src/camera.js"></script>
+  <script src="src/assets.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

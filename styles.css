@@ -1,0 +1,91 @@
+/* Phase 5: no external font download (the game works offline). The named fonts are used if installed; otherwise the fallbacks apply. */
+:root{color-scheme:dark;--bg:#0b1117;--panel:#111b24;--panel2:#16232e;--line:#2b3b47;--muted:#91a2ae;--text:#e8eef2;--accent:#d2a64c;--green:#78b99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1a2a34 0%,var(--bg) 62%);color:var(--text);font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;min-height:100vh}
+.app-shell{min-height:100vh;display:flex;flex-direction:column}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#0d151d}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:43px;height:43px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font:800 17px 'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;letter-spacing:1px;transform:skew(-5deg)}
+.brand strong{display:block;font:800 22px 'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;letter-spacing:2px}.brand small,.top-status,footer,.map-toolbar,.bottom-strip{font-size:11px;letter-spacing:1.1px;color:var(--muted)}.brand small{display:block;margin-top:2px}.top-status{display:flex;align-items:center;gap:10px}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #78b99a80}.separator{color:#53636d}
+.layout{flex:1;display:grid;grid-template-columns:260px minmax(300px,1fr) 260px;gap:12px;padding:12px;min-height:600px}.side-panel,.right-panel{background:linear-gradient(180deg,var(--panel),#0e171f);border:1px solid var(--line);padding:16px;min-width:0}.panel-heading{display:flex;justify-content:space-between;align-items:center;font:700 15px 'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;letter-spacing:1.6px;padding-bottom:13px;border-bottom:1px solid var(--line)}.tiny-tag{font:11px 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;color:var(--accent);border:1px solid #6d5832;padding:3px 6px}
+.faction-card{display:flex;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}.faction-emblem{width:42px;height:42px;display:grid;place-items:center;border:1px solid #61727c;color:var(--accent);font-size:24px}.faction-card strong{font-size:11px;display:block}.faction-card small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
+.section-label{font-size:11px;letter-spacing:1.2px;color:var(--accent);margin:21px 0 10px}.metric,.status-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #24323c;font-size:11px;color:#b8c5cc}.metric b{color:#e5edf1}.empty-state{font-size:11px;line-height:1.65;color:var(--muted);padding:12px;background:#0b131a;border:1px dashed #344651}
+.battlefield{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:#0d171d}.map-toolbar{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid var(--line)}.map-coords{color:var(--accent)}.map-frame{position:relative;flex:1;min-height:480px;overflow:hidden;background:#17252b}.map-frame>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.88}.map-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(0deg,#0810189c,#0810184d)}.crosshair{font-size:42px;color:var(--accent);margin-bottom:12px}.map-overlay strong{font:700 22px 'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;letter-spacing:2px}.map-overlay small{font-size:11px;color:#aebdc5;margin-top:9px;max-width:290px;line-height:1.6}.bottom-strip{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;border-top:1px solid var(--line);flex-wrap:wrap}
+.intel-icon{height:110px;display:grid;place-items:center;margin:17px 0 8px}.intel-icon img{height:100%;width:100%;object-fit:contain;opacity:.85}.right-panel h2{font:700 20px 'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;letter-spacing:.6px;margin:8px 0}.right-panel p{font-size:11px;line-height:1.7;color:var(--muted)}.status-row{font-size:11px;gap:8px}.status-row b{font-size:11px;color:#aab7bf;text-align:right}.status-row .complete{color:var(--green)}
+footer{display:flex;justify-content:space-between;padding:13px 25px;border-top:1px solid var(--line);font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:220px minmax(280px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.right-panel .panel-heading,.right-panel .section-label{grid-column:1/-1}.intel-icon{display:none}}
+@media(max-width:620px){.topbar{padding:0 14px}.top-status{font-size:11px}.layout{display:flex;flex-direction:column;padding:8px}.map-frame{min-height:390px}.side-panel{order:2}.right-panel{order:3;display:block}footer{font-size:11px;gap:10px;flex-direction:column}}
+
+/* Phase 1 viewport */
+.map-frame>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.map-frame>canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.map-overlay{pointer-events:none;padding:20px;font-size:12px}.map-overlay[hidden]{display:none}
+.intel-icon{grid-template-rows:100%;min-height:0}
+
+/* Phase 2 construction UI */
+.build-menu{display:grid;gap:6px}
+.build-menu button,.actions button{font:600 11px 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.6px;color:var(--text);background:#0b131a;border:1px solid #344651;padding:9px 10px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.build-menu button:hover:not(:disabled),.actions button:hover:not(:disabled){border-color:var(--accent)}
+.build-menu button[aria-pressed="true"]{border-color:var(--accent);background:#1b2a33;color:var(--accent)}
+.build-menu button:disabled,.actions button:disabled{opacity:.45;cursor:not-allowed}
+.build-menu button:focus-visible,.actions button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.build-menu small{color:var(--muted);font-size:11px}
+.build-msg{font-size:11px;line-height:1.6;color:var(--muted);margin-top:9px;min-height:32px}.build-msg.error{color:#e08b8b}
+.actions{display:grid;gap:6px;margin:10px 0}.actions button{justify-content:center}.actions[hidden],.sel-building[hidden]{display:none}
+.queue-row{display:flex;justify-content:space-between;font-size:11px;padding:5px 0;border-bottom:1px solid #24323c;color:#b8c5cc}
+
+/* Phase 3 military UI */
+.wide-btn{width:100%;font:600 11px 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.6px;color:var(--text);background:#0b131a;border:1px solid #344651;padding:9px 10px;cursor:pointer}
+.wide-btn:hover{border-color:var(--accent)}.wide-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.queue-row.lost{color:#e08b8b}.queue-row.won{color:var(--green)}
+#sel-units .section-label{margin-top:14px}
+
+
+/* Phase 5: accessibility, match flow and release polish */
+.skip-link{position:absolute;left:8px;top:-60px;z-index:50;background:var(--accent);color:#0b1117;padding:10px 14px;font-weight:600}.skip-link:focus{top:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.noscript{margin:0;padding:14px;background:#3a1d1d;color:#ffd9d9;text-align:center}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.map-toolbar{gap:10px}.toolbar-actions{display:flex;gap:6px;margin-left:auto;margin-right:12px}
+.tool-btn{font:600 11px 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.6px;color:var(--text);background:#0b131a;border:1px solid #344651;padding:6px 10px;cursor:pointer}
+.tool-btn:hover{border-color:var(--accent)}.tool-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.faction-emblem{overflow:hidden}.faction-emblem img{width:100%;height:100%;object-fit:contain}
+.opponent{margin-bottom:12px}.opponent-name{font:700 15px 'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;letter-spacing:1px;padding:6px 0 2px}
+.status-row{flex-wrap:wrap}
+.overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,9,13,.82);overflow:auto}.overlay[hidden]{display:none}
+.dialog{width:min(640px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,var(--panel),#0e171f);border:1px solid var(--accent);padding:22px}
+.dialog h2{font:800 28px 'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;letter-spacing:3px;margin:0 0 14px;color:var(--accent)}
+.dialog fieldset{border:0;padding:0;margin:0 0 14px}.dialog legend{font-size:11px;letter-spacing:1.2px;color:var(--accent);padding:0 0 8px}
+.faction-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.faction-option{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #344651;background:#0b131a;cursor:pointer;position:relative}
+.faction-option input{position:absolute;opacity:0;pointer-events:none}.faction-option img{flex:none}
+.faction-option span{display:flex;flex-direction:column;gap:3px;min-width:0}.faction-option strong{font-size:12px}.faction-option small{font-size:11px;line-height:1.5;color:var(--muted)}.faction-option .mods{color:var(--green)}
+.faction-option:has(input:checked){border-color:var(--accent);background:#1b2a33}.faction-option:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.faction-option:hover{border-color:var(--accent)}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #24323c;font-size:12px}
+select{font:600 12px 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;color:var(--text);background:#0b131a;border:1px solid #344651;padding:7px 8px}
+.hint{font-size:11px;line-height:1.7;color:var(--muted)}
+.primary,.dialog-actions button{font:700 12px 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;color:var(--text);background:#0b131a;border:1px solid #344651;padding:12px 16px;cursor:pointer}
+.primary{background:var(--accent);color:#0b1117;border-color:var(--accent)}.primary:hover,.dialog-actions button:hover{border-color:var(--text)}
+.dialog>.primary{width:100%;margin-top:6px}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap}.dialog-actions .primary{flex:1}
+.table-wrap{overflow-x:auto;margin:10px 0 14px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{padding:7px 8px;border-bottom:1px solid #24323c;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--accent);font-weight:600}
+@media (max-width:700px){.faction-options{grid-template-columns:1fr}.dialog{padding:16px}}
+@media (pointer:coarse){.build-menu button,.actions button,.wide-btn,.tool-btn,.primary,.dialog-actions button,select{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media (forced-colors:active){.faction-option:has(input:checked){outline:2px solid Highlight}.tool-btn[aria-pressed="true"]{outline:2px solid Highlight}}
+
+/* Phase 5 layout: on wide screens the game fills the window and the side panels scroll, so the map is never pushed below the fold. */
+.faction-emblem{flex:none}
+@media (min-width:901px){
+  .app-shell{height:100vh;min-height:0}
+  .layout{min-height:0;overflow:hidden}
+  .side-panel,.right-panel{overflow-y:auto;min-height:0}
+  .battlefield{min-height:0}
+  .map-frame{min-height:0}
+}
+@media (max-width:620px){
+  .topbar{height:auto;min-height:60px;padding:8px 14px;flex-wrap:wrap;gap:4px 12px}
+  .top-status{display:none}
+  .map-toolbar{height:auto;flex-wrap:wrap;padding:8px 10px;gap:6px}
+  .toolbar-actions{margin:0}
+  .map-frame{min-height:420px}
+  .status-row b{max-width:60%}
+}
+
+#result .dialog{width:min(780px,100%)}
