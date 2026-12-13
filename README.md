@@ -24,3 +24,6 @@ Cloudflare may serve the static application (`wrangler.jsonc`, `_headers`). The 
 - `documentation/` — phase definitions, progress, and session records.
 - `assets/` — original SVG visuals.
 - `src/main.js` — application entry point; other modules sit beside it in `src/`.
+
+## Art sets
+`src/asset-config.js` selects the art: `assets-v2-5d` (2.5D, current) or `assets` (original). To roll back, set `SAW.ASSET_ROOT = "assets"`; `assets-v2-5d/` can then be deleted.

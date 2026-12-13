@@ -61,7 +61,7 @@
     lab.className = "faction-option";
     const input = document.createElement("input");
     input.type = "radio"; input.name = "faction"; input.value = key; input.checked = key === M.normalise({ player: params.get("faction") }).player;
-    const img = document.createElement("img"); img.src = f.emblem; img.alt = ""; img.width = 40; img.height = 40;
+    const img = document.createElement("img"); img.src = SAW.assetPath(f.emblem); img.alt = ""; img.width = 40; img.height = 40;
     const box = document.createElement("span"), name = document.createElement("strong"), doc = document.createElement("small"), mods = document.createElement("small");
     name.textContent = f.name; doc.textContent = f.doctrine; mods.textContent = modLine(f.mods); mods.className = "mods";
     box.append(name, doc, mods); lab.append(input, img, box); optionBox.appendChild(lab);
@@ -293,7 +293,7 @@
     paused = false; resultShown = false; eliminatedSeen = new Set();
     $("btn-pause").setAttribute("aria-pressed", "false"); $("btn-pause").textContent = "PAUSE (P)";
     $("player-faction").textContent = mine.name.toUpperCase(); $("player-doctrine").textContent = `${mine.doctrine} ${modLine(mine.mods)}.`;
-    $("player-emblem").src = mine.emblem;
+    $("player-emblem").src = SAW.assetPath(mine.emblem);
     $("match-difficulty").textContent = SAW.ai.LEVELS[match.config.difficulty].name;
     $("match-line").textContent = `MATCH: ${match.ais.length} OPPONENT${match.ais.length > 1 ? "S" : ""} · ${SAW.ai.LEVELS[match.config.difficulty].name.toUpperCase()}`;
     $("queue-list").dataset.key = ""; $("battle-log").dataset.key = "";

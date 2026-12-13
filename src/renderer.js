@@ -79,13 +79,25 @@
         const a = at(e.from, 18), b = at(e.to, 14);
         ctx.globalAlpha = 1 - k; ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * Math.min(1, k * 3 + 0.35), a.y + (b.y - a.y) * Math.min(1, k * 3 + 0.35)); ctx.stroke();
-        ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(a.x, a.y, 3 * (1 - k), 0, Math.PI * 2); ctx.fill();
+        const flash = tiles["fx-muzzle-flash"];
+        if (flash) ctx.drawImage(flash, a.x - 6, a.y - 6, 12, 12);
+        else { ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(a.x, a.y, 3 * (1 - k), 0, Math.PI * 2); ctx.fill(); }
         ctx.globalAlpha = 1;
       } else if (e.kind === "boom") {
         // Phase 5: with prefers-reduced-motion the blast keeps a fixed size and does not pulse or fade.
         const p = at(e, e.big ? 22 : 12), radius = (e.big ? 34 : 20) * (reduceMotion ? 0.8 : 0.3 + 0.7 * k);
-        ctx.globalAlpha = reduceMotion ? 0.7 : 1 - k; ctx.fillStyle = "#f0a24a"; ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = reduceMotion ? 0.7 : 1 - k;
+        const blast = tiles["fx-explosion"], smoke = tiles["fx-smoke"];
+        if (blast) {
+          ctx.drawImage(blast, p.x - radius, p.y - radius, radius * 2, radius * 2);
+          if (smoke && e.big && !reduceMotion) {
+            ctx.globalAlpha = 0.7 * Math.sin(Math.PI * k);
+            ctx.drawImage(smoke, p.x - radius, p.y - radius - 16 * k, radius * 2, radius * 2);
+          }
+        } else {
+          ctx.fillStyle = "#f0a24a"; ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#fff0c0"; ctx.beginPath(); ctx.arc(p.x, p.y, radius * 0.5, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.globalAlpha = 1;
       }
     }
